@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación de Inventarios</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Simulador de Inventarios</h1>
+        
+        <div class="input-section">
+            <h2>Parámetros de la Simulación</h2>
+            
+            <div class="input-group">
+                <label for="initialInventory">Inventario Inicial:</label>
+                <input type="number" id="initialInventory" placeholder="60" value="60">
+            </div>
+
+            <div class="input-group">
+                <label for="orderCost">Costo de Orden:</label>
+                <input type="number" id="orderCost" placeholder="3" value="3">
+            </div>
+
+            <div class="input-group">
+                <label for="holdingCost">Costo de Mantener:</label>
+                <input type="number" id="holdingCost" placeholder="4" value="4">
+            </div>
+
+            <div class="input-group">
+                <label for="unmetCost">Costo de Falta (Demanda No Satisfecha):</label>
+                <input type="number" id="unmetCost" placeholder="9" value="9">
+            </div>
+
+            <div class="input-group">
+                <label for="reorderPoint">Punto de Reorden (ROP):</label>
+                <input type="number" id="reorderPoint" placeholder="20" value="20">
+            </div>
+
+            <div class="input-group">
+                <label for="leadTime">Lead Time (Semanas):</label>
+                <input type="number" id="leadTime" placeholder="1" value="1">
+            </div>
+
+            <div class="input-group">
+                <label for="weeks">Número de Semanas a Simular:</label>
+                <input type="number" id="weeks" placeholder="8" value="8">
+            </div>
+
+            <div class="input-group">
+                <label for="orderQuantity">Cantidad a Ordenar (cuando se activa ROP):</label>
+                <input type="number" id="orderQuantity" placeholder="50" value="50">
+            </div>
+
+            <div class="distributions-container">
+                <div class="distribution-section">
+                    <h3>Parámetros de Demanda (Distribución Acumulada)</h3>
+                    <table class="params-table" id="demandTable">
+                        <thead>
+                            <tr>
+                                <th>X</th>
+                                <th>Prob</th>
+                                <th>F(x)</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="demandTableBody">
+                            <tr class="demand-row">
+                                <td><input type="number" class="demand-x" placeholder="10" value="10"></td>
+                                <td><input type="number" step="0.01" class="demand-prob" placeholder="0.3" value="0.3"></td>
+                                <td><input type="number" step="0.01" class="demand-fx" placeholder="0.3" value="0.3"></td>
+                                <td><button class="btn-delete" onclick="removeDemandRow(this)">Eliminar</button></td>
+                            </tr>
+                            <tr class="demand-row">
+                                <td><input type="number" class="demand-x" placeholder="20" value="20"></td>
+                                <td><input type="number" step="0.01" class="demand-prob" placeholder="0.5" value="0.5"></td>
+                                <td><input type="number" step="0.01" class="demand-fx" placeholder="0.8" value="0.8"></td>
+                                <td><button class="btn-delete" onclick="removeDemandRow(this)">Eliminar</button></td>
+                            </tr>
+                            <tr class="demand-row">
+                                <td><input type="number" class="demand-x" placeholder="30" value="30"></td>
+                                <td><input type="number" step="0.01" class="demand-prob" placeholder="0.2" value="0.2"></td>
+                                <td><input type="number" step="0.01" class="demand-fx" placeholder="1" value="1"></td>
+                                <td><button class="btn-delete" onclick="removeDemandRow(this)">Eliminar</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn-add" onclick="addDemandRow()">+ Agregar Fila de Demanda</button>
+                </div>
+
+                <div class="distribution-section">
+                    <h3>Parámetros de Recepción (Distribución Acumulada)</h3>
+                    <table class="params-table" id="receptionTable">
+                        <thead>
+                            <tr>
+                                <th>X</th>
+                                <th>Prob</th>
+                                <th>F(x)</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="receptionTableBody">
+                            <tr class="reception-row">
+                                <td><input type="number" class="reception-x" placeholder="0" value="0"></td>
+                                <td><input type="number" step="0.01" class="reception-prob" placeholder="0.35" value="0.35"></td>
+                                <td><input type="number" step="0.01" class="reception-fx" placeholder="0.35" value="0.35"></td>
+                                <td><button class="btn-delete" onclick="removeReceptionRow(this)">Eliminar</button></td>
+                            </tr>
+                            <tr class="reception-row">
+                                <td><input type="number" class="reception-x" placeholder="1" value="1"></td>
+                                <td><input type="number" step="0.01" class="reception-prob" placeholder="0.45" value="0.45"></td>
+                                <td><input type="number" step="0.01" class="reception-fx" placeholder="0.8" value="0.8"></td>
+                                <td><button class="btn-delete" onclick="removeReceptionRow(this)">Eliminar</button></td>
+                            </tr>
+                            <tr class="reception-row">
+                                <td><input type="number" class="reception-x" placeholder="2" value="2"></td>
+                                <td><input type="number" step="0.01" class="reception-prob" placeholder="0.2" value="0.2"></td>
+                                <td><input type="number" step="0.01" class="reception-fx" placeholder="1" value="1"></td>
+                                <td><button class="btn-delete" onclick="removeReceptionRow(this)">Eliminar</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn-add" onclick="addReceptionRow()">+ Agregar Fila de Recepción</button>
+                </div>
+            </div>
+
+            <button onclick="runSimulation()" class="btn-simulate">Ejecutar Simulación</button>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display:none;">
+            <h2>Resultados de la Simulación</h2>
+            <div id="resultsContainer"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
